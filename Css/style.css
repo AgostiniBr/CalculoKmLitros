@@ -449,3 +449,32 @@ h1 {
     margin-bottom: 0;
     text-align: center;
 }
+
+/* ============================================
+   Instalacao do PWA
+   ============================================ */
+
+.instalacao-app {
+    margin-top: 14px;
+    text-align: center;
+}
+
+.instalacao-app[hidden] {
+    display: none;
+}
+
+#instalarApp {
+    background: var(--verde);
+    color: #071c17;
+    border: 1px solid var(--verde);
+}
+
+#instalarApp:hover {
+    background: var(--verde-claro);
+}
+
+#statusInstalacao {
+    margin-top: 12px;
+    margin-bottom: 0;
+    text-align: center;
+}

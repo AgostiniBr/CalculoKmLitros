@@ -399,3 +399,80 @@ compartilharApp.addEventListener("click", async function () {
         );
     }
 });
+
+// ============================================
+// Instalacao do PWA
+// ============================================
+
+const instalarApp = document.getElementById("instalarApp");
+const areaInstalacao = document.getElementById("areaInstalacao");
+const statusInstalacao = document.getElementById("statusInstalacao");
+
+let eventoInstalacao = null;
+
+// Verifica se o aplicativo ja esta aberto como PWA
+function aplicativoInstalado() {
+    return window.matchMedia("(display-mode: standalone)").matches ||
+           window.navigator.standalone === true;
+}
+
+// Esconde o convite quando o app ja esta instalado
+if (aplicativoInstalado()) {
+    areaInstalacao.hidden = true;
+}
+
+// O navegador informa quando a instalacao pode ser oferecida
+window.addEventListener("beforeinstallprompt", function (evento) {
+    evento.preventDefault();
+
+    eventoInstalacao = evento;
+
+    if (!aplicativoInstalado()) {
+        areaInstalacao.hidden = false;
+    }
+});
+
+// Usuario solicita a instalacao
+instalarApp.addEventListener("click", async function () {
+
+    if (eventoInstalacao) {
+        const evento = eventoInstalacao;
+        eventoInstalacao = null;
+
+        try {
+            await evento.prompt();
+
+            const escolha = await evento.userChoice;
+
+            if (escolha.outcome === "accepted") {
+                statusInstalacao.textContent =
+                    "Instalacao solicitada com sucesso.";
+            } else {
+                statusInstalacao.textContent =
+                    "Voce pode instalar o aplicativo quando desejar.";
+            }
+        } catch (erro) {
+            statusInstalacao.textContent =
+                "Use o menu do navegador para instalar o aplicativo.";
+        }
+
+    } else {
+		const ehIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+
+		if (ehIOS) {
+			statusInstalacao.textContent =
+				"No Safari, toque em Compartilhar, escolha " +
+				"'Adicionar à Tela de Início' e confirme em Adicionar.";
+		} else {
+			statusInstalacao.textContent =
+				"Abra o menu do navegador e escolha " +
+				"'Instalar app' ou 'Adicionar à tela inicial'.";
+		}
+	}
+});
+
+// Oculta o convite quando a instalacao e concluida
+window.addEventListener("appinstalled", function () {
+    eventoInstalacao = null;
+    areaInstalacao.hidden = true;
+});

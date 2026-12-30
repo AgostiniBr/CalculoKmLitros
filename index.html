@@ -26,7 +26,7 @@
         <p>Descubra quantos quilômetros seu veículo percorre por litro de combustível.</p>
 		
 		<!-- Orientações opcionais, abertas pelo visitante -->
-<details class="ajuda">
+		<details class="ajuda">
 			<summary>ⓘ Como usar</summary>
 
 			<div class="ajuda-conteudo">
@@ -47,7 +47,7 @@
 		</details>
 		
         <!-- Alternância entre cálculo normal e registro do primeiro uso -->
-<div class="modo-uso">
+		<div class="modo-uso">
 			<button type="button" id="modoCalculo" class="modo-ativo">
 				Calcular consumo
 			</button>
@@ -58,7 +58,7 @@
 		</div>
 
 		<!-- Entrada de distância e combustível; o JS valida os valores -->
-<form id="formConsumo">
+		<form id="formConsumo">
 			<label for="km" id="labelKm">
 				Quilômetros percorridos
 			</label>
@@ -87,10 +87,10 @@
 		</form>
 
         <!-- Resultado anunciado também para leitores de tela -->
-<section id="resultado" aria-live="polite"></section>
+		<section id="resultado" aria-live="polite"></section>
 
 		<!-- Envio opcional do resultado e localização pelo WhatsApp -->
-<div id="areaWhatsApp" hidden>
+		<div id="areaWhatsApp" hidden>
 			<label for="telefone">WhatsApp de destino</label>
 
 			<input
@@ -125,7 +125,7 @@
 		</div>
 		
 		<!-- Compartilhamento do link do aplicativo, independente do resultado -->
-<div class="divulgar-app">
+		<div class="divulgar-app">
 			<p>Gostou da calculadora?</p>
 
 			<button type="button" id="compartilharApp">
@@ -136,10 +136,21 @@
 				Ajude outras pessoas a conhecer esta ferramenta gratuita.
 			</small>
 		</div>
+		
+		<!-- Instalacao do aplicativo no dispositivo -->
+		<div class="instalacao-app" id="areaInstalacao">
+			<button type="button" id="instalarApp">
+				Instalar aplicativo
+			</button>
+
+			<small id="statusInstalacao" aria-live="polite">
+				Tenha a calculadora na tela inicial do seu dispositivo.
+			</small>
+		</div>
     </main>
 	
 	<!-- Aviso exibido quando uma atualização do PWA estiver aguardando -->
-<div id="avisoAtualizacao" class="aviso-atualizacao" hidden>
+	<div id="avisoAtualizacao" class="aviso-atualizacao" hidden>
 		<p>Nova versão disponível!</p>
 		<span>
 			Uma atualização do CalculoKmLitros está pronta.
