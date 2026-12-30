@@ -100,10 +100,31 @@
 				Para números brasileiros, usaremos o código 55.
 			</small>
 
+			<div class="localizacao">
+				<label class="opcao-localizacao">
+					<input type="checkbox" id="incluirLocalizacao">
+					Incluir local do abastecimento
+				</label>
+
+				<button type="button" id="obterLocalizacao" hidden>
+					Obter minha localização
+				</button>
+
+				<small id="statusLocalizacao" aria-live="polite"></small>
+			</div>
+
 			<button type="button" id="compartilhar">
 				Enviar resultado pelo WhatsApp
 			</button>
 		</div>
+		
+		<a
+			class="avaliar-github"
+			href="https://github.com/AgostiniBr/CalculoKmLitros"
+			target="_blank"
+			rel="noopener noreferrer">
+			Gostou? Deixe uma estrela no GitHub
+		</a>
     </main>
 </body>
 </html>

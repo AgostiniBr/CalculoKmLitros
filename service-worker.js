@@ -1,4 +1,4 @@
-const CACHE_NAME = "calculo-km-litros-v1";
+const CACHE_NAME = "calculo-km-litros-v2";
 
 const ARQUIVOS = [
     "./",

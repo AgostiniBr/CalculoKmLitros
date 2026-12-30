@@ -311,3 +311,65 @@ h1 {
         flex-direction: column;
     }
 }
+
+/* Localizacao opcional */
+
+.localizacao {
+    margin: 18px 0;
+    text-align: center;
+}
+
+.opcao-localizacao {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.opcao-localizacao input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--verde);
+}
+
+#obterLocalizacao {
+    margin-top: 14px;
+    background: #29465a;
+    color: var(--texto);
+    border: 1px solid #426078;
+}
+
+#obterLocalizacao[hidden] {
+    display: none;
+}
+
+#statusLocalizacao {
+    margin-top: 10px;
+}
+
+/* Avaliacao no GitHub */
+
+.avaliar-github {
+    display: block;
+    margin-top: 24px;
+    padding: 12px;
+    border: 1px solid #426078;
+    border-radius: 10px;
+    color: var(--verde-claro);
+    text-align: center;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.avaliar-github:hover {
+    background: #29465a;
+}
+
+.avaliar-github:focus-visible {
+    outline: 3px solid var(--verde-claro);
+    outline-offset: 3px;
+}

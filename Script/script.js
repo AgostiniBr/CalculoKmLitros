@@ -14,6 +14,80 @@ const kmInput = document.getElementById("km");
 const labelKm = document.getElementById("labelKm");
 const botaoCalcular = document.getElementById("botaoCalcular");
 
+const incluirLocalizacao =
+    document.getElementById("incluirLocalizacao");
+
+const obterLocalizacao =
+    document.getElementById("obterLocalizacao");
+
+const statusLocalizacao =
+    document.getElementById("statusLocalizacao");
+
+let localizacaoTexto = "";
+
+function limparLocalizacao() {
+    incluirLocalizacao.checked = false;
+    obterLocalizacao.hidden = true;
+    obterLocalizacao.disabled = false;
+    localizacaoTexto = "";
+    statusLocalizacao.textContent = "";
+}
+
+incluirLocalizacao.addEventListener("change", function () {
+    localizacaoTexto = "";
+    statusLocalizacao.textContent = "";
+
+    obterLocalizacao.hidden = !this.checked;
+});
+
+obterLocalizacao.addEventListener("click", function () {
+    if (!navigator.geolocation) {
+        statusLocalizacao.textContent =
+            "Localização indisponível neste dispositivo.";
+        return;
+    }
+
+    obterLocalizacao.disabled = true;
+    statusLocalizacao.textContent = "Obtendo localização...";
+
+    navigator.geolocation.getCurrentPosition(
+        function (posicao) {
+            const lat = posicao.coords.latitude.toFixed(6);
+            const lon = posicao.coords.longitude.toFixed(6);
+
+            const coordenadas = `${lat},${lon}`;
+
+            const mapa =
+                "https://www.google.com/maps/search/?api=1&query=" +
+                encodeURIComponent(coordenadas);
+
+            localizacaoTexto =
+                `\n\n*Local do abastecimento*\n` +
+                `Latitude: ${lat}\n` +
+                `Longitude: ${lon}\n` +
+                `Ver no Google Maps:\n${mapa}`;
+
+            statusLocalizacao.textContent =
+                "Localização obtida com sucesso.";
+
+            obterLocalizacao.disabled = false;
+        },
+        function () {
+            localizacaoTexto = "";
+            statusLocalizacao.textContent =
+                "Não foi possível obter a localização. " +
+                "Você pode enviar sem ela.";
+
+            obterLocalizacao.disabled = false;
+        },
+        {
+            enableHighAccuracy: true,
+            timeout: 10000,
+            maximumAge: 0
+        }
+    );
+});
+
 let primeiroUso = false;
 let mensagemWhatsApp = "";
 
@@ -174,7 +248,11 @@ compartilhar.addEventListener("click", function () {
 
     const url =
         `https://wa.me/${numero}?text=` +
-        encodeURIComponent(mensagemWhatsApp);
+        encodeURIComponent(
+			mensagemWhatsApp +
+			(incluirLocalizacao.checked ? localizacaoTexto : "")
+		);
+		``
 
     window.open(url, "_blank", "noopener,noreferrer");
 
@@ -187,6 +265,8 @@ compartilhar.addEventListener("click", function () {
 
 	// Garantir que o resultado desapareca
 	limparResultado();
+	
+	limparLocalizacao();
 });
 
 // Registrar o Service Worker do PWA
