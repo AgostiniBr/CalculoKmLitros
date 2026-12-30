@@ -270,15 +270,76 @@ compartilhar.addEventListener("click", function () {
 });
 
 // Registrar o Service Worker do PWA
+// Atualizacao controlada do PWA
 if ("serviceWorker" in navigator) {
+    const aviso = document.getElementById("avisoAtualizacao");
+    const atualizarAgora = document.getElementById("atualizarAgora");
+    const atualizarDepois = document.getElementById("atualizarDepois");
+
+    let workerAguardando = null;
+    let atualizando = false;
+
+    function mostrarAtualizacao(worker) {
+        workerAguardando = worker;
+        aviso.hidden = false;
+    }
+
+    function acompanharInstalacao(registro) {
+        const novoWorker = registro.installing;
+
+        if (!novoWorker) return;
+
+        novoWorker.addEventListener("statechange", () => {
+            if (novoWorker.state === "installed" &&
+                navigator.serviceWorker.controller) {
+                mostrarAtualizacao(registro.waiting || novoWorker);
+            }
+        });
+    }
+
     window.addEventListener("load", () => {
         navigator.serviceWorker
             .register("./service-worker.js")
-            .then(() => {
-                console.log("Service Worker registrado.");
+            .then((registro) => {
+
+                if (registro.waiting &&
+                    navigator.serviceWorker.controller) {
+                    mostrarAtualizacao(registro.waiting);
+                }
+
+                registro.addEventListener("updatefound", () => {
+                    acompanharInstalacao(registro);
+                });
+
+                // Verificar se existe uma versao nova
+                registro.update().catch(console.error);
             })
             .catch((erro) => {
                 console.error("Erro no Service Worker:", erro);
             });
     });
+
+    atualizarAgora.addEventListener("click", () => {
+        if (!workerAguardando) return;
+
+        atualizando = true;
+        atualizarAgora.disabled = true;
+
+        workerAguardando.postMessage({
+            type: "ATIVAR_ATUALIZACAO"
+        });
+    });
+
+    atualizarDepois.addEventListener("click", () => {
+        aviso.hidden = true;
+    });
+
+    navigator.serviceWorker.addEventListener(
+        "controllerchange",
+        () => {
+            if (atualizando) {
+                window.location.reload();
+            }
+        }
+    );
 }

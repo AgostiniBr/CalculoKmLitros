@@ -373,3 +373,67 @@ h1 {
     outline: 3px solid var(--verde-claro);
     outline-offset: 3px;
 }
+
+/* Aviso de atualizacao do PWA */
+
+.aviso-atualizacao {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 32px);
+    max-width: 420px;
+    padding: 20px;
+    background: #29465a;
+    border: 1px solid var(--verde);
+    border-radius: 14px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+    z-index: 1000;
+    text-align: center;
+}
+
+.aviso-atualizacao[hidden] {
+    display: none;
+}
+
+.aviso-atualizacao p {
+    margin: 0 0 8px;
+    color: var(--verde-claro);
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.aviso-atualizacao span {
+    display: block;
+    margin-bottom: 16px;
+    color: var(--texto);
+    font-size: 13px;
+}
+
+.acoes-atualizacao {
+    display: flex;
+    gap: 10px;
+}
+
+.acoes-atualizacao button {
+    flex: 1;
+    padding: 12px;
+    font-size: 13px;
+}
+
+#atualizarAgora {
+    background: var(--verde);
+    color: #071c17;
+}
+
+#atualizarDepois {
+    background: #122239;
+    color: var(--texto);
+    border: 1px solid #426078;
+}
+
+@media (max-width: 360px) {
+    .acoes-atualizacao {
+        flex-direction: column;
+    }
+}

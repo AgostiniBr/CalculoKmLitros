@@ -1,4 +1,4 @@
-const CACHE_NAME = "calculo-km-litros-v2";
+const CACHE_NAME = "calculo-km-litros-v3";
 
 const ARQUIVOS = [
     "./",
@@ -11,13 +11,20 @@ const ARQUIVOS = [
     "./Images/icon-512.png"
 ];
 
-// Instalar e armazenar arquivos
+// Instalar a nova versao sem ativar imediatamente
 self.addEventListener("install", (event) => {
     event.waitUntil(
         caches.open(CACHE_NAME)
             .then((cache) => cache.addAll(ARQUIVOS))
-            .then(() => self.skipWaiting())
     );
+});
+
+// Ativar somente quando o usuario autorizar
+self.addEventListener("message", (event) => {
+    if (event.data &&
+        event.data.type === "ATIVAR_ATUALIZACAO") {
+        self.skipWaiting();
+    }
 });
 
 // Remover caches antigos
@@ -36,7 +43,7 @@ self.addEventListener("activate", (event) => {
     );
 });
 
-// Usar arquivos locais quando estiver offline
+// Rede primeiro, cache quando estiver offline
 self.addEventListener("fetch", (event) => {
     if (event.request.method !== "GET") return;
 
