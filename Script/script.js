@@ -1,0 +1,204 @@
+"use strict"
+
+const formulario = document.getElementById("formConsumo");
+const resultado = document.getElementById("resultado");
+const areaWhatsApp = document.getElementById("areaWhatsApp");
+const compartilhar = document.getElementById("compartilhar");
+const telefone = document.getElementById("telefone");
+
+const modoCalculo = document.getElementById("modoCalculo");
+const modoInicial = document.getElementById("modoInicial");
+const campoLitros = document.getElementById("campoLitros");
+const litrosInput = document.getElementById("litros");
+const kmInput = document.getElementById("km");
+const labelKm = document.getElementById("labelKm");
+const botaoCalcular = document.getElementById("botaoCalcular");
+
+let primeiroUso = false;
+let mensagemWhatsApp = "";
+
+const formatar = (valor) =>
+    valor.toLocaleString("pt-BR", {
+        maximumFractionDigits: 2
+    });
+
+// Aceita apenas digitos e uma virgula decimal
+function limparDecimal(valor) {
+    let texto = valor.replace(/\./g, ",");
+    texto = texto.replace(/[^\d,]/g, "");
+
+    const partes = texto.split(",");
+
+    return partes.length > 1
+        ? partes[0] + "," + partes.slice(1).join("")
+        : partes[0];
+}
+
+// Converter virgula para ponto para calcular
+function obterNumero(campo) {
+    const texto = campo.value.trim();
+
+    if (!/^\d+(,\d+)?$/.test(texto)) {
+        return NaN;
+    }
+
+    return Number(texto.replace(",", "."));
+}
+
+function limparResultado() {
+    resultado.textContent = "";
+    areaWhatsApp.hidden = true;
+    mensagemWhatsApp = "";
+}
+
+// Validacao enquanto digita ou cola
+[kmInput, litrosInput].forEach(campo => {
+    campo.addEventListener("input", function () {
+        const valorLimpo = limparDecimal(this.value);
+
+        if (this.value !== valorLimpo) {
+            this.value = valorLimpo;
+        }
+
+        limparResultado();
+    });
+});
+
+// WhatsApp: somente numeros
+telefone.addEventListener("input", function () {
+    this.value = this.value.replace(/\D/g, "");
+});
+
+function alterarModo(inicial) {
+    primeiroUso = inicial;
+
+    modoCalculo.classList.toggle("modo-ativo", !inicial);
+    modoInicial.classList.toggle("modo-ativo", inicial);
+
+    campoLitros.hidden = inicial;
+    litrosInput.required = !inicial;
+
+    labelKm.textContent = inicial
+        ? "Quilometragem atual do veículo"
+        : "Quilometros percorridos";
+
+    botaoCalcular.textContent = inicial
+        ? "Registrar quilometragem inicial"
+        : "Calcular consumo";
+
+    kmInput.value = "";
+    litrosInput.value = "";
+
+    limparResultado();
+}
+
+modoCalculo.addEventListener("click", () => alterarModo(false));
+modoInicial.addEventListener("click", () => alterarModo(true));
+
+formulario.addEventListener("submit", function (evento) {
+    evento.preventDefault();
+
+    limparResultado();
+
+    const km = obterNumero(kmInput);
+    const litros = obterNumero(litrosInput);
+
+    if (!Number.isFinite(km) || km <= 0) {
+        resultado.textContent = "Informe uma quilometragem válida.";
+        kmInput.focus();
+        return;
+    }
+
+    // Data e hora locais no momento do calculo
+    const agora = new Date();
+
+    const dataHora = agora.toLocaleString("pt-BR", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false
+    });
+	const dataHoraFormatada = dataHora.replace(",", "");
+
+
+    if (primeiroUso) {
+        resultado.textContent =
+            `Quilometragem inicial: ${formatar(km)} km`;
+
+        mensagemWhatsApp =
+            `Registro inicial de quilometragem\n\n` +
+            `Data e hora: ${dataHoraFormatada}\n` +
+            `Quilometragem atual: ${formatar(km)} km\n\n` +
+            `Guarde este registro para o próximo abastecimento.`;
+
+    } else {
+        if (!Number.isFinite(litros) || litros <= 0) {
+            resultado.textContent =
+                "Informe uma quantidade de litros válida.";
+            litrosInput.focus();
+            return;
+        }
+
+        const consumo = km / litros;
+
+        resultado.textContent =
+            `Consumo médio: ${formatar(consumo)} km/L`;
+
+        mensagemWhatsApp =
+            `Resultado do consumo de combustível\n\n` +
+            `Data e hora: ${dataHoraFormatada}\n` +
+            `Distância: ${formatar(km)} km\n` +
+            `Litros abastecidos: ${formatar(litros)} L\n` +
+            `*Consumo médio: ${formatar(consumo)} km/L*`;
+    }
+
+    areaWhatsApp.hidden = false;
+});
+
+compartilhar.addEventListener("click", function () {
+    if (!mensagemWhatsApp) return;
+
+    let numero = telefone.value.replace(/\D/g, "");
+
+    if (numero.length === 10 || numero.length === 11) {
+        numero = "55" + numero;
+    }
+
+    if (!/^55\d{10,11}$/.test(numero)) {
+        alert("Informe um WhatsApp brasileiro com DDD.");
+        telefone.focus();
+        return;
+    }
+
+    const url =
+        `https://wa.me/${numero}?text=` +
+        encodeURIComponent(mensagemWhatsApp);
+
+    window.open(url, "_blank", "noopener,noreferrer");
+
+	// Limpar os campos
+	formulario.reset();
+	telefone.value = "";
+
+	// Voltar ao modo Calcular consumo
+	alterarModo(false);
+
+	// Garantir que o resultado desapareca
+	limparResultado();
+});
+
+// Registrar o Service Worker do PWA
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker
+            .register("./service-worker.js")
+            .then(() => {
+                console.log("Service Worker registrado.");
+            })
+            .catch((erro) => {
+                console.error("Erro no Service Worker:", erro);
+            });
+    });
+}

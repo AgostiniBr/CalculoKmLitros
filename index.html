@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Calculadora de Consumo | Km/L</title>
+
+    <!-- Configuracoes do PWA -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#101c2e">
+
+    <!-- Icones -->
+    <link rel="icon" type="image/png" href="Images/icon-192.png">
+    <link rel="apple-touch-icon" href="Images/icon-192.png">
+
+    <!-- CSS e JavaScript -->
+    <link rel="stylesheet" href="Css/style.css">
+    <script src="Script/script.js" defer></script>
+</head>
+<body>
+    <main>
+        <h1>Calculadora de Consumo</h1>
+		
+        <p>Descubra quantos quilômetros seu veículo percorre por litro de combustível.</p>
+		
+		<details class="ajuda">
+			<summary>ⓘ Como usar</summary>
+
+			<div class="ajuda-conteudo">
+				<p>
+					Para calcular o consumo, utilize a distância
+					percorrida desde o abastecimento anterior,
+					preferencialmente zerando o hodômetro parcial
+					naquele momento.
+				</p>
+
+				<p>
+					Primeiro uso? Você pode registrar a
+					quilometragem atual e enviar para seu
+					WhatsApp como referência para o próximo
+					abastecimento.
+				</p>
+			</div>
+		</details>
+		
+        <div class="modo-uso">
+			<button type="button" id="modoCalculo" class="modo-ativo">
+				Calcular consumo
+			</button>
+
+			<button type="button" id="modoInicial">
+				Primeiro uso
+			</button>
+		</div>
+
+		<form id="formConsumo">
+			<label for="km" id="labelKm">
+				Quilômetros percorridos
+			</label>
+			<input
+				type="text"
+				id="km"
+				inputmode="decimal"
+				autocomplete="off"
+				placeholder="Ex.: 420,5"
+				required>
+
+			<div id="campoLitros">
+				<label for="litros" class="campoLitros">Litros abastecidos</label>
+				<input
+					type="text"
+					id="litros"
+					inputmode="decimal"
+					autocomplete="off"
+					placeholder="Ex.: 35,5"
+					required>
+			</div>
+
+			<button type="submit" id="botaoCalcular">
+				Calcular consumo
+			</button>
+		</form>
+
+        <section id="resultado" aria-live="polite"></section>
+
+		<div id="areaWhatsApp" hidden>
+			<label for="telefone">WhatsApp de destino</label>
+
+			<input
+				type="text"
+				id="telefone"
+				inputmode="numeric"
+				autocomplete="tel"
+				maxlength="13"
+				placeholder="Ex.: 11999998888">
+
+			<small class="legendWhats">
+				Informe o DDD e o número, sem espaços.
+				Para números brasileiros, usaremos o código 55.
+			</small>
+
+			<button type="button" id="compartilhar">
+				Enviar resultado pelo WhatsApp
+			</button>
+		</div>
+    </main>
+</body>
+</html>
