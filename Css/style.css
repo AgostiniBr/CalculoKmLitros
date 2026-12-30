@@ -350,29 +350,6 @@ h1 {
     margin-top: 10px;
 }
 
-/* Avaliacao no GitHub */
-
-.avaliar-github {
-    display: block;
-    margin-top: 24px;
-    padding: 12px;
-    border: 1px solid #426078;
-    border-radius: 10px;
-    color: var(--verde-claro);
-    text-align: center;
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: bold;
-}
-
-.avaliar-github:hover {
-    background: #29465a;
-}
-
-.avaliar-github:focus-visible {
-    outline: 3px solid var(--verde-claro);
-    outline-offset: 3px;
-}
 
 /* Aviso de atualizacao do PWA */
 
@@ -436,4 +413,36 @@ h1 {
     .acoes-atualizacao {
         flex-direction: column;
     }
+}
+
+/* Compartilhamento do aplicativo */
+
+.divulgar-app {
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid #426078;
+    text-align: center;
+}
+
+.divulgar-app p {
+    margin: 0 0 14px;
+    color: var(--texto);
+    font-size: 15px;
+    font-weight: bold;
+}
+
+#compartilharApp {
+    background: #29465a;
+    color: var(--verde-claro);
+    border: 1px solid #426078;
+}
+
+#compartilharApp:hover {
+    background: #345b70;
+}
+
+#statusCompartilhamento {
+    margin-top: 12px;
+    margin-bottom: 0;
+    text-align: center;
 }

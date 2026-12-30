@@ -343,3 +343,49 @@ if ("serviceWorker" in navigator) {
         }
     );
 }
+
+// Compartilhamento do aplicativo
+const compartilharApp =
+    document.getElementById("compartilharApp");
+
+const statusCompartilhamento =
+    document.getElementById("statusCompartilhamento");
+
+const linkAplicativo =
+    "https://agostinibr.github.io/CalculoKmLitros/";
+
+compartilharApp.addEventListener("click", async function () {
+
+    const dados = {
+        title: "Calculadora de Consumo Km/L",
+        text: "Conheça esta calculadora gratuita de consumo de combustível!",
+        url: linkAplicativo
+    };
+
+    if (navigator.share) {
+        try {
+            await navigator.share(dados);
+            return;
+        } catch (erro) {
+            if (erro.name === "AbortError") {
+                return;
+            }
+        }
+    }
+
+    // Alternativa para navegadores sem compartilhamento
+    try {
+        await navigator.clipboard.writeText(linkAplicativo);
+
+        statusCompartilhamento.textContent =
+            "Link copiado! Compartilhe com seus amigos.";
+    } catch (erro) {
+        statusCompartilhamento.textContent =
+            "Não foi possível copiar o link automaticamente.";
+
+        window.prompt(
+            "Copie o endereço do aplicativo:",
+            linkAplicativo
+        );
+    }
+});
