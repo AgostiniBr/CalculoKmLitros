@@ -1,5 +1,10 @@
-const CACHE_NAME = "calculo-km-litros-v4";
+/* CalculoKmLitros | Service Worker
+   Cache local dos arquivos do app; atualização ativada após confirmação.
+   Ao publicar mudanças, incremente a versão CACHE_NAME. */
 
+const CACHE_NAME = "calculo-km-litros-v5";
+
+// Recursos essenciais para o uso offline
 const ARQUIVOS = [
     "./",
     "./index.html",
@@ -12,6 +17,7 @@ const ARQUIVOS = [
 ];
 
 // Instalar a nova versao sem ativar imediatamente
+// Instala e prepara o cache; não ativa a versão nova imediatamente
 self.addEventListener("install", (event) => {
     event.waitUntil(
         caches.open(CACHE_NAME)
@@ -20,6 +26,7 @@ self.addEventListener("install", (event) => {
 });
 
 // Ativar somente quando o usuario autorizar
+// Recebe o pedido de atualização confirmado pelo usuário
 self.addEventListener("message", (event) => {
     if (event.data &&
         event.data.type === "ATIVAR_ATUALIZACAO") {
@@ -28,6 +35,7 @@ self.addEventListener("message", (event) => {
 });
 
 // Remover caches antigos
+// Remove versões antigas do cache e assume o controle
 self.addEventListener("activate", (event) => {
     event.waitUntil(
         caches.keys().then((nomes) =>
@@ -44,6 +52,7 @@ self.addEventListener("activate", (event) => {
 });
 
 // Rede primeiro, cache quando estiver offline
+// Prioriza a rede; utiliza cache quando offline, apenas no escopo do PWA
 self.addEventListener("fetch", (event) => {
     if (event.request.method !== "GET") return;
 

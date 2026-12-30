@@ -1,5 +1,7 @@
-/* CalculoKmLitros - Estilo principal */
+/* CalculoKmLitros | Estilos do aplicativo
+   Organização: tema, layout, formulário, resultados, componentes e responsividade. */
 
+/* 1. Paleta de cores */
 :root {
     --fundo: #101c2e;
     --cartao: #1d3048;
@@ -14,6 +16,7 @@
     box-sizing: border-box;
 }
 
+/* 2. Layout e cartão principal */
 body {
     margin: 0;
     min-height: 100vh;
@@ -50,6 +53,7 @@ p {
     font-size: 14px;
 }
 
+/* 3. Campos e botões */
 form {
     display: flex;
     flex-direction: column;
@@ -115,6 +119,7 @@ form button:hover {
     background: var(--verde-claro);
 }
 
+/* 4. Resultado e envio por WhatsApp */
 #resultado:not(:empty) {
     margin-top: 24px;
     padding: 22px 14px;
@@ -177,18 +182,11 @@ small {
     }
 }
 
+/* 5. Alinhamento e orientações */
 /* Centralizar os textos explicativos */
 
 main > p {
     text-align: center;
-}
-
-.orientacao {
-    text-align: center;
-    font-size: 13px;
-    line-height: 1.7;
-    color: var(--secundario);
-    margin-bottom: 16px;
 }
 
 .campoLitros{
@@ -222,6 +220,7 @@ h1 {
 	text-align: center;
 }
 
+/* 6. Ajuda recolhível */
 /* Area de ajuda expansivel */
 
 .ajuda {
@@ -273,6 +272,7 @@ h1 {
     margin-bottom: 0;
 }
 
+/* 7. Modos de uso */
 /* Selecao do modo de uso */
 
 .modo-uso {
@@ -312,6 +312,7 @@ h1 {
     }
 }
 
+/* 8. Geolocalização opcional */
 /* Localizacao opcional */
 
 .localizacao {
@@ -351,6 +352,7 @@ h1 {
 }
 
 
+/* 9. Atualização do PWA */
 /* Aviso de atualizacao do PWA */
 
 .aviso-atualizacao {
@@ -415,6 +417,7 @@ h1 {
     }
 }
 
+/* 10. Divulgação do aplicativo */
 /* Compartilhamento do aplicativo */
 
 .divulgar-app {

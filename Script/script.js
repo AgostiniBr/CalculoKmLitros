@@ -1,5 +1,8 @@
-"use strict"
+"use strict";
 
+/* CalculoKmLitros | Lógica da calculadora e recursos do PWA. */
+
+// 1. Referências aos elementos do HTML
 const formulario = document.getElementById("formConsumo");
 const resultado = document.getElementById("resultado");
 const areaWhatsApp = document.getElementById("areaWhatsApp");
@@ -23,6 +26,7 @@ const obterLocalizacao =
 const statusLocalizacao =
     document.getElementById("statusLocalizacao");
 
+// 2. Localização opcional: só é enviada com autorização
 let localizacaoTexto = "";
 
 function limparLocalizacao() {
@@ -88,6 +92,7 @@ obterLocalizacao.addEventListener("click", function () {
     );
 });
 
+// 3. Estado e formatação dos valores
 let primeiroUso = false;
 let mensagemWhatsApp = "";
 
@@ -97,6 +102,7 @@ const formatar = (valor) =>
     });
 
 // Aceita apenas digitos e uma virgula decimal
+// 4. Validação dos campos decimais
 function limparDecimal(valor) {
     let texto = valor.replace(/\./g, ",");
     texto = texto.replace(/[^\d,]/g, "");
@@ -143,6 +149,7 @@ telefone.addEventListener("input", function () {
     this.value = this.value.replace(/\D/g, "");
 });
 
+// 5. Alternância entre cálculo e registro inicial
 function alterarModo(inicial) {
     primeiroUso = inicial;
 
@@ -169,6 +176,7 @@ function alterarModo(inicial) {
 modoCalculo.addEventListener("click", () => alterarModo(false));
 modoInicial.addEventListener("click", () => alterarModo(true));
 
+// 6. Cálculo ou registro inicial; prepara mensagem com data e hora
 formulario.addEventListener("submit", function (evento) {
     evento.preventDefault();
 
@@ -183,7 +191,7 @@ formulario.addEventListener("submit", function (evento) {
         return;
     }
 
-    // Data e hora locais no momento do calculo
+    // Data e hora do dispositivo no momento do cálculo
     const agora = new Date();
 
     const dataHora = agora.toLocaleString("pt-BR", {
@@ -231,6 +239,7 @@ formulario.addEventListener("submit", function (evento) {
     areaWhatsApp.hidden = false;
 });
 
+// 7. WhatsApp: abre mensagem pronta, sem envio automático
 compartilhar.addEventListener("click", function () {
     if (!mensagemWhatsApp) return;
 
@@ -252,7 +261,6 @@ compartilhar.addEventListener("click", function () {
 			mensagemWhatsApp +
 			(incluirLocalizacao.checked ? localizacaoTexto : "")
 		);
-		``
 
     window.open(url, "_blank", "noopener,noreferrer");
 
@@ -271,6 +279,7 @@ compartilhar.addEventListener("click", function () {
 
 // Registrar o Service Worker do PWA
 // Atualizacao controlada do PWA
+// 8. PWA: detecta nova versão e pede autorização para atualizar
 if ("serviceWorker" in navigator) {
     const aviso = document.getElementById("avisoAtualizacao");
     const atualizarAgora = document.getElementById("atualizarAgora");
@@ -345,6 +354,7 @@ if ("serviceWorker" in navigator) {
 }
 
 // Compartilhamento do aplicativo
+// 9. Divulgação: compartilha o link do app, com cópia como alternativa
 const compartilharApp =
     document.getElementById("compartilharApp");
 

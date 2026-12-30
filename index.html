@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+<!-- CalculoKmLitros: página principal da calculadora -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -24,7 +25,8 @@
 		
         <p>Descubra quantos quilômetros seu veículo percorre por litro de combustível.</p>
 		
-		<details class="ajuda">
+		<!-- Orientações opcionais, abertas pelo visitante -->
+<details class="ajuda">
 			<summary>ⓘ Como usar</summary>
 
 			<div class="ajuda-conteudo">
@@ -44,7 +46,8 @@
 			</div>
 		</details>
 		
-        <div class="modo-uso">
+        <!-- Alternância entre cálculo normal e registro do primeiro uso -->
+<div class="modo-uso">
 			<button type="button" id="modoCalculo" class="modo-ativo">
 				Calcular consumo
 			</button>
@@ -54,7 +57,8 @@
 			</button>
 		</div>
 
-		<form id="formConsumo">
+		<!-- Entrada de distância e combustível; o JS valida os valores -->
+<form id="formConsumo">
 			<label for="km" id="labelKm">
 				Quilômetros percorridos
 			</label>
@@ -82,9 +86,11 @@
 			</button>
 		</form>
 
-        <section id="resultado" aria-live="polite"></section>
+        <!-- Resultado anunciado também para leitores de tela -->
+<section id="resultado" aria-live="polite"></section>
 
-		<div id="areaWhatsApp" hidden>
+		<!-- Envio opcional do resultado e localização pelo WhatsApp -->
+<div id="areaWhatsApp" hidden>
 			<label for="telefone">WhatsApp de destino</label>
 
 			<input
@@ -118,7 +124,8 @@
 			</button>
 		</div>
 		
-		<div class="divulgar-app">
+		<!-- Compartilhamento do link do aplicativo, independente do resultado -->
+<div class="divulgar-app">
 			<p>Gostou da calculadora?</p>
 
 			<button type="button" id="compartilharApp">
@@ -131,7 +138,8 @@
 		</div>
     </main>
 	
-	<div id="avisoAtualizacao" class="aviso-atualizacao" hidden>
+	<!-- Aviso exibido quando uma atualização do PWA estiver aguardando -->
+<div id="avisoAtualizacao" class="aviso-atualizacao" hidden>
 		<p>Nova versão disponível!</p>
 		<span>
 			Uma atualização do CalculoKmLitros está pronta.
