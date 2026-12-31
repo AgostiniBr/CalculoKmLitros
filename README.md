@@ -2,7 +2,7 @@
 
 <img src="Images/logotipo.png" alt="Logotipo CalculoKmLitros" width="180">
 
-# CalculoKmLitros
+# Cálculo Km Litros
 
 **Calculadora gratuita de consumo de combustível, instalável como PWA.**
 
