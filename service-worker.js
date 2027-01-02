@@ -2,7 +2,7 @@
    Cache local dos arquivos do app; atualização ativada após confirmação.
    Ao publicar mudanças, incremente a versão CACHE_NAME. */
 
-const CACHE_NAME = "calculo-km-litros-v6";
+const CACHE_NAME = "calculo-km-litros-v7";
 
 // Recursos essenciais para o uso offline
 const ARQUIVOS = [
